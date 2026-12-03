@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010">
 <title>SWAF STORE — V3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#101010;--panel:#191919;--panel2:#242424;--gold:#c5a46d;--cream:#f2efe9;--muted:#aaa49b;--line:#39342d;--green:#8ba88b}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}button{transition:background .15s,color .15s,border-color .15s}
@@ -104,6 +107,16 @@ th{color:#dfc39d}
 .swaf-vip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.swaf-vip-grid article{padding:23px;background:linear-gradient(145deg,#343941,#22262d);border:1px solid #756448;transition:transform .3s,border-color .3s}.swaf-vip-grid article:hover{transform:translateY(-7px);border-color:var(--gold)}.swaf-vip-grid span{font-size:9px;letter-spacing:2px;color:var(--muted)}.swaf-vip-grid h3{font-size:25px;color:var(--gold);margin:14px 0}.swaf-vip-grid p{font-size:12px;line-height:1.7;color:#d2cec6}
 @media(max-width:640px){.swaf-dropbox{align-items:flex-start;flex-direction:column}.swaf-countdown{gap:6px}.swaf-countdown div{min-width:55px;padding:10px 5px}.swaf-countdown b{font-size:22px}.swaf-compare-controls,.swaf-sizebox,.swaf-vip-grid{grid-template-columns:1fr}.swaf-compare-grid{grid-template-columns:1fr}.swaf-cinema{min-height:340px}}
 
+/* SWAF TYPOGRAPHY UPDATE — Space Grotesk headings + Manrope body */
+body{font-family:'Manrope',sans-serif}
+button,input,select,textarea{font-family:'Manrope',sans-serif}
+h1,h2,h3,h4,.logo,.swaf-cinema h2{font-family:'Space Grotesk',sans-serif!important}
+.logo{font-weight:700;letter-spacing:2.5px}
+h1,h2,h3,h4{letter-spacing:-.025em}
+
+/* SWAF TYPOGRAPHY: Space Grotesk headings + Manrope body */
+body,button,input,select,textarea{font-family:'Manrope',sans-serif}
+.logo,.hero h1,.section h2,.splitbanner h2,.feature h3,.club h2,.drawhead h2,.detailcopy h2,.newsletter h2,.swaf-cinema h2,.swaf-vip-grid h3{font-family:'Space Grotesk',sans-serif}
 </style></head>
 <body>
 <div class="top">SWAF STORE'A HOŞ GELDİN — YENİ SEZONU KEŞFET</div>
@@ -186,20 +199,17 @@ th{color:#dfc39d}
 <footer class="footer"><div><a class="logo" href="#">SWAF.</a><p>Elevate your style.</p></div><div><b>KEŞFET</b><p><a href="#products">Koleksiyon</a></p><p><a href="#lookbook">Lookbook</a></p></div><div><b>DESTEK</b><p><a href="#" onclick="whatsapp()">WhatsApp destek</a></p><p>info@swafstore.com</p></div><div>© 2026 SWAF STORE<br><br><span class="muted">V3 demo — canlı ödeme, kargo ve müşteri altyapısı bağlı değildir.</span></div></footer>
 <div class="overlay" id="overlay" onclick="closeDrawer()"></div><aside class="drawer" id="drawer"><div class="drawhead"><h2>Alışveriş Sepetin</h2><button class="close" onclick="closeDrawer()">×</button></div><div class="drawbody" id="cartBody"></div><div class="drawfoot"><input class="field" id="coupon" placeholder="Kupon kodu: SWAF10" style="width:100%"><button class="btn ghost" style="width:100%;margin-top:7px" onclick="applyCoupon()">Kuponu uygula</button><div class="muted" id="couponMsg"></div><div class="total"><span>Ara toplam</span><b id="subtotal">₺0</b></div><div class="total"><span>İndirim</span><b id="discount">₺0</b></div><div class="total"><span>Toplam</span><b id="total">₺0</b></div><button class="btn" onclick="checkout()">SİPARİŞ ADIMINA GEÇ</button><p class="muted">Demo sepeti. Gerçek tahsilat yapılmaz.</p></div></aside>
 <div class="modalbg" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalContent"><button class="modalx" onclick="closeModal()">×</button></div></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const seed=[
-{id:1,name:"Essential Oversize T-Shirt",cat:"Erkek",type:"Üst Giyim",price:649,old:799,label:"ÇOK SATAN",sizes:["S","M","L","XL"],colors:["Siyah","Beyaz"],stock:8,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=850&q=85",desc:"Rahat oversize kalıp ve zamansız tasarım."},
-{id:2,name:"Midnight Hoodie",cat:"Kadın",type:"Üst Giyim",price:1199,old:0,label:"YENİ",sizes:["S","M","L"],colors:["Siyah","Gri"],stock:4,img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=850&q=85",desc:"Konfor ve güçlü görünümü bir araya getiren hoodie."},
-{id:3,name:"Urban Street Jacket",cat:"Erkek",type:"Dış Giyim",price:1899,old:2199,label:"FIRSAT",sizes:["M","L","XL"],colors:["Siyah"],stock:3,img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=850&q=85",desc:"Şehir hayatından ilham alan modern dış giyim."},
-{id:4,name:"Minimal Crossbody Bag",cat:"Aksesuar",type:"Çanta",price:899,old:0,label:"",sizes:["Standart"],colors:["Siyah"],stock:12,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=850&q=85",desc:"Günlük kullanım için sade çapraz çanta."},
-{id:5,name:"Classic Daily Shirt",cat:"Kadın",type:"Üst Giyim",price:749,old:899,label:"",sizes:["S","M","L","XL"],colors:["Krem","Siyah"],stock:6,img:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=850&q=85",desc:"Sade kombinlerin tamamlayıcısı."},
-{id:6,name:"Urban Cap",cat:"Aksesuar",type:"Şapka",price:399,old:499,label:"YENİ",sizes:["Standart"],colors:["Siyah","Bej"],stock:15,img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=850&q=85",desc:"Kombinlerine son dokunuşu yapan minimal şapka."},
-{id:7,name:"Relaxed Fit Trousers",cat:"Erkek",type:"Alt Giyim",price:1099,old:0,label:"",sizes:["S","M","L","XL"],colors:["Siyah","Antrasit"],stock:5,img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=850&q=85",desc:"Rahat kesim, günlük gardırobun güçlü parçası."},
-{id:8,name:"Everyday Tote",cat:"Aksesuar",type:"Çanta",price:549,old:649,label:"",sizes:["Standart"],colors:["Siyah","Krem"],stock:9,img:"https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=850&q=85",desc:"Günlük ihtiyaçlar için kullanışlı tote çanta."}
-];
-let products=JSON.parse(localStorage.getItem("swaf3_products")||"null")||seed,cart=JSON.parse(localStorage.getItem("swaf3_cart")||"[]"),favs=JSON.parse(localStorage.getItem("swaf3_favs")||"[]"),recent=JSON.parse(localStorage.getItem("swaf3_recent")||"[]"),orders=JSON.parse(localStorage.getItem("swaf3_orders")||"[]"),points=+(localStorage.getItem("swaf3_points")||0),cat="Tümü",favMode=false,couponRate=0,chosenSize="M",chosenColor="Siyah";
+const SUPABASE_URL = "https://flljyvfinyxxroxkewnl.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EF0TCW0DjZQFKCEhU99JAw_15gbL9bl";
+const swafSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+</script>
+<script>
+const seed=[];
+let products=[],cart=JSON.parse(localStorage.getItem("swaf3_cart")||"[]"),favs=JSON.parse(localStorage.getItem("swaf3_favs")||"[]"),recent=JSON.parse(localStorage.getItem("swaf3_recent")||"[]"),orders=JSON.parse(localStorage.getItem("swaf3_orders")||"[]"),points=+(localStorage.getItem("swaf3_points")||0),cat="Tümü",favMode=false,couponRate=0,chosenSize="M",chosenColor="Siyah";
 const $=id=>document.getElementById(id),money=n=>"₺"+Number(n).toLocaleString("tr-TR");
-function persist(){localStorage.setItem("swaf3_products",JSON.stringify(products));localStorage.setItem("swaf3_cart",JSON.stringify(cart));localStorage.setItem("swaf3_favs",JSON.stringify(favs));localStorage.setItem("swaf3_recent",JSON.stringify(recent));localStorage.setItem("swaf3_orders",JSON.stringify(orders));localStorage.setItem("swaf3_points",points)}
+function persist(){localStorage.setItem("swaf3_cart",JSON.stringify(cart));localStorage.setItem("swaf3_favs",JSON.stringify(favs));localStorage.setItem("swaf3_recent",JSON.stringify(recent));localStorage.setItem("swaf3_orders",JSON.stringify(orders));localStorage.setItem("swaf3_points",points)}
 function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2300)}
 function renderProducts(){let q=$("search").value.toLocaleLowerCase("tr-TR"),sort=$("sort").value,max=$("priceFilter").value;let list=products.filter(p=>(cat==="Tümü"||p.cat===cat)&&(!favMode||favs.includes(p.id))&&(`${p.name} ${p.cat} ${p.type}`.toLocaleLowerCase("tr-TR").includes(q))&&(max==="all"||p.price<=+max));if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);$("productTitle").textContent=favMode?"Favorilerim":cat==="Tümü"?"Öne Çıkan Ürünler":cat+" Koleksiyonu";$("productGrid").innerHTML=list.length?list.map(p=>`<article class="product"><div class="photo"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.label?`<span class="tag">${p.label}</span>`:""}<button class="heart ${favs.includes(p.id)?"on":""}" onclick="toggleFav(${p.id})">♡</button><button class="inspect" onclick="openProduct(${p.id})">ÜRÜNÜ İNCELE</button></div><div class="pinfo"><small>${p.cat} · ${p.type}</small><h3>${p.name}</h3><span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:""}<div class="stock">${p.stock<=4?"Son "+p.stock+" adet (demo stok)":"Stokta (demo)"}</div></div></article>`).join(""):'<div class="empty">Bu filtrelere uygun ürün bulunamadı.</div>';document.querySelectorAll("[data-cat]").forEach(b=>b.classList.toggle("active",b.dataset.cat===cat));}
 document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;favMode=false;renderProducts()});
@@ -225,14 +235,43 @@ function clubJoin(){let e=prompt("Swaf Club demo kaydı için e-posta adresin:")
 function showGift(){$("modalContent").innerHTML=`<button class="modalx" onclick="closeModal()">×</button><h2>SWAF Hediye Kartı</h2><p class="muted">Örnek hediye kartı tasarımı. Gerçek bakiye/ödeme sistemi bağlı değildir.</p><div class="club"><div><div class="eyebrow">GIFT THE SWAF EXPERIENCE</div><h2>SWAF GIFT CARD</h2><p>Tarz hediye et.</p></div><div class="points"><b>₺500</b><span class="muted">ÖRNEK KART</span></div></div><p class="muted">Canlı sürümde kart kodu, bakiye ve kullanım koşulları sunucuda doğrulanmalıdır.</p>`;$("modal").classList.add("show")}
 function trackOrder(){let no=$("trackNo").value.trim().toUpperCase();$("trackResult").innerHTML=no==="SWAF-2026-001"?'<div class="notice">Demo sipariş: Hazırlanıyor → Kargoya verildi → Teslim edildi (örnek akış).</div>':'<div class="muted">Bu demo takip numarası bulunamadı. Deneme için SWAF-2026-001 yazabilirsin. Gerçek kargo API bağlantısı yok.</div>'}
 function whatsapp(){toast("WhatsApp desteği için mağazanın gerçek telefon numarası eklenmeli.")}
-function adminLogin(){let p=prompt("Demo yönetici şifresi (swaf2026):");if(p==="swaf2026")adminPanel("dashboard");else if(p!==null)toast("Şifre hatalı")}
+async function adminLogin(){
+ const email=prompt("Yönetici e-posta adresin:"); if(!email)return;
+ const password=prompt("Supabase yönetici şifren:"); if(!password)return;
+ const {data,error}=await swafSupabase.auth.signInWithPassword({email,password});
+ if(error){toast("Giriş başarısız: "+error.message);return;}
+ const {data:admin,error:adminError}=await swafSupabase.from("admin_users").select("user_id").eq("user_id",data.user.id).maybeSingle();
+ if(adminError||!admin){await swafSupabase.auth.signOut();toast("Bu hesap yönetici yetkisine sahip değil.");return;}
+ window.swafAdminUser=data.user; adminPanel("dashboard");
+}
 function adminPanel(tab){let content="";if(tab==="dashboard"){let total=orders.reduce((n,o)=>n+o.total,0);content=`<div class="cards3"><div class="feature"><small class="muted">ÜRÜN SAYISI</small><h2>${products.length}</h2></div><div class="feature"><small class="muted">DEMO SİPARİŞ</small><h2>${orders.length}</h2></div><div class="feature"><small class="muted">DEMO CİRO</small><h2>${money(total)}</h2></div></div><div class="notice">Bu analiz yalnızca bu tarayıcıdaki demo siparişleri kullanır. Canlı satış analizi değildir.</div><h3>Stok özeti</h3>${products.map(p=>`<p class="muted">${p.name}: ${p.stock} adet (örnek stok)</p>`).join("")}`;}else if(tab==="products"){content=`<h3>Ürün ekle</h3><form class="formgrid" onsubmit="adminAdd(event)"><input id="aname" placeholder="Ürün adı" required><select id="acat"><option>Kadın</option><option>Erkek</option><option>Aksesuar</option></select><input id="aprice" type="number" placeholder="Fiyat" required><input id="astock" type="number" placeholder="Stok" required><input id="aimg" class="full" placeholder="Ürün görsel URL'si" required><input id="asizes" class="full" placeholder="Bedenler: S,M,L,XL"><button class="btn full">ÜRÜN EKLE</button></form><table><tr><th>Ürün</th><th>Fiyat</th><th>Stok</th><th></th></tr>${products.map(p=>`<tr><td>${p.name}</td><td>${money(p.price)}</td><td>${p.stock}</td><td><button onclick="deleteProduct(${p.id})">Sil</button></td></tr>`).join("")}</table>`;}else if(tab==="orders"){content=`<h3>Demo siparişler</h3><div class="notice">Gerçek siparişler için backend bağlantısı gereklidir. Bu liste sadece bu tarayıcıda oluşturulan demo kayıtları gösterir.</div>${orders.length?orders.map(o=>`<p class="muted">${o.no} · ${o.name} · ${money(o.total)} · ${o.status}</p>`).join(""):"Henüz demo sipariş yok."}`;}else{content=`<h3>Kampanya & kupon</h3><p class="muted">SWAF10 = %10 demo indirim · STYLE15 = %15 demo indirim.</p><h3>Müşteri ve üyelik</h3><p class="muted">Swaf Club puanı: ${points}. Üye e-postası: ${localStorage.getItem("swaf3_club_email")||"Henüz demo üyelik yok"}.</p><h3>Satış raporu</h3><p class="muted">Demo sipariş sayısı: ${orders.length}</p>`;}
-$("modalContent").innerHTML=`<button class="modalx" onclick="closeModal()">×</button><div class="eyebrow">SWAF STORE / DEMO ADMIN</div><h2>Yönetici Paneli</h2><div class="notice">Bu panel güvenli bir yönetici sistemi değildir. Şifre tarayıcı kodunda görünür; canlı mağazada sunucu tarafı kimlik doğrulama şarttır.</div><div class="adminnav"><button class="${tab==="dashboard"?"active":""}" onclick="adminPanel('dashboard')">Genel Bakış</button><button class="${tab==="products"?"active":""}" onclick="adminPanel('products')">Ürünler & Stok</button><button class="${tab==="orders"?"active":""}" onclick="adminPanel('orders')">Siparişler</button><button class="${tab==="other"?"active":""}" onclick="adminPanel('other')">Kampanyalar</button></div>${content}`;$("modal").classList.add("show")}
-function adminAdd(e){e.preventDefault();products.unshift({id:Math.max(0,...products.map(p=>p.id))+1,name:$("aname").value,cat:$("acat").value,type:"Giyim",price:+$("aprice").value,old:0,label:"YENİ",sizes:($("asizes").value||"Standart").split(","),colors:["Siyah"],stock:+$("astock").value,img:$("aimg").value,desc:"Yönetici tarafından eklenen demo ürün."});persist();renderProducts();renderOutfits();adminPanel("products");toast("Demo ürün eklendi")}
-function deleteProduct(id){if(confirm("Ürün silinsin mi?")){products=products.filter(p=>p.id!==id);persist();renderProducts();renderOutfits();adminPanel("products")}}
+$("modalContent").innerHTML=`<button class="modalx" onclick="closeModal()">×</button><div class="eyebrow">SWAF STORE / SECURE ADMIN</div><h2>Yönetici Paneli</h2><div class="notice">Supabase Auth ile giriş yaptın. Ürün değişiklikleri veritabanına kaydedilir.</div><div class="adminnav"><button class="${tab==="dashboard"?"active":""}" onclick="adminPanel('dashboard')">Genel Bakış</button><button class="${tab==="products"?"active":""}" onclick="adminPanel('products')">Ürünler & Stok</button><button class="${tab==="orders"?"active":""}" onclick="adminPanel('orders')">Siparişler</button><button class="${tab==="other"?"active":""}" onclick="adminPanel('other')">Kampanyalar</button><button onclick="swafAdminLogout()">Çıkış yap</button></div>${content}`;$("modal").classList.add("show")}
+async function adminAdd(e){
+ e.preventDefault();
+ if(!window.swafAdminUser){toast("Önce yönetici girişi yapmalısın.");return;}
+ const row={name:$("aname").value.trim(),category:$("acat").value,price:Number($("aprice").value),stock:Number($("astock").value),image_url:$("aimg").value.trim(),sizes:($("asizes").value||"Standart").split(",").map(x=>x.trim()).filter(Boolean),colors:["Siyah"],description:"Swaf Store yönetici panelinden eklendi.",is_active:true};
+ const {error}=await swafSupabase.from("products").insert(row);
+ if(error){toast("Ürün kaydedilemedi: "+error.message);return;}
+ await loadSupabaseProducts();adminPanel("products");toast("Ürün Supabase'e kaydedildi.");
+}
+async function deleteProduct(id){
+ const p=products.find(x=>x.id===id); if(!p||!p._dbId)return;
+ if(confirm("Ürün kalıcı olarak silinsin mi?")){
+  const {error}=await swafSupabase.from("products").delete().eq("id",p._dbId);
+  if(error){toast("Silinemedi: "+error.message);return;}
+  await loadSupabaseProducts();adminPanel("products");toast("Ürün silindi.");
+ }
+}
+async function swafAdminLogout(){await swafSupabase.auth.signOut();window.swafAdminUser=null;closeModal();toast("Yönetici oturumu kapatıldı.")}
 function demoAdminOrder(name,total){orders.push({no:"SWAF-DEMO-"+String(orders.length+1).padStart(3,"0"),name,total,status:"Demo"});persist()}
 function sizeGuideFallback(){}
-function init(){renderProducts();renderCart();renderOutfits();renderRecent();$("clubPoints").textContent=points}
+async function loadSupabaseProducts(){
+ const {data,error}=await swafSupabase.from("products").select("id,name,description,category,price,old_price,image_url,images,sizes,colors,stock,is_active,created_at").eq("is_active",true).order("created_at",{ascending:false});
+ if(error){console.error(error);toast("Ürünler yüklenemedi: "+error.message);return;}
+ products=(data||[]).map((r,i)=>({id:1001+i,_dbId:r.id,name:r.name,cat:r.category||"Diğer",type:r.category||"Giyim",price:Number(r.price||0),old:Number(r.old_price||0),label:"",sizes:r.sizes?.length?r.sizes:["Standart"],colors:r.colors?.length?r.colors:["Siyah"],stock:Number(r.stock||0),img:r.image_url||r.images?.[0]||"",desc:r.description||""}));
+ renderProducts();renderOutfits();renderRecent();
+}
+function init(){renderProducts();renderCart();renderOutfits();renderRecent();$("clubPoints").textContent=points;loadSupabaseProducts();}
 function swafInitMotion(){
  const targets=document.querySelectorAll('.section,.trust,.splitbanner,.newsletter,.footer,.cards3,.products,.club,.reviewgrid');
  targets.forEach(el=>{if(!el.classList.contains('swaf-marquee'))el.classList.add('swaf-reveal')});
