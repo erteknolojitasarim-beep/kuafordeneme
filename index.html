@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#101010;--panel:#191919;--panel2:#242424;--gold:#c5a46d;--cream:#f2efe9;--muted:#aaa49b;--line:#39342d;--green:#8ba88b}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}button{transition:background .15s,color .15s,border-color .15s}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:'Sora',Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}button{transition:background .15s,color .15s,border-color .15s}
 .top{background:var(--gold);color:#111;text-align:center;padding:9px;font-size:10px;letter-spacing:2px;font-weight:bold}.head{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#101010f5;z-index:10}.logo{font: bold 27px Georgia,serif;letter-spacing:4px;color:var(--gold)}.nav{display:flex;gap:22px;font-size:10px;letter-spacing:1.3px;text-transform:uppercase}.nav a:hover,.iconbtn:hover{color:var(--gold)}.actions{display:flex;gap:13px}.iconbtn{background:none;border:0;color:var(--cream);font-size:19px;position:relative}.bubble{position:absolute;top:-7px;right:-8px;background:var(--gold);color:#111;border-radius:50%;font-size:9px;width:16px;height:16px;display:grid;place-items:center}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;padding:55px 8%;min-height:480px;background:radial-gradient(ellipse at 80% 45%,#2c261e,transparent 55%)}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:3px;font-weight:bold}.hero h1{font:clamp(48px,6.5vw,80px)/.96 Georgia,serif;letter-spacing:-3px;margin:18px 0}.hero h1 i{color:var(--gold)}.hero p,.sub{color:var(--muted);font-size:13px;line-height:1.8;max-width:430px}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);border:1px solid var(--gold);color:#111;padding:13px 20px;font-size:10px;letter-spacing:1.4px;font-weight:bold;text-transform:uppercase}.btn:hover{background:transparent;color:var(--gold)}.btn.ghost{background:transparent;color:var(--gold)}.heroimg{height:390px;position:relative}.heroimg img{width:100%;height:100%;object-fit:cover;filter:brightness(.78)}.heroimg span{position:absolute;bottom:15px;left:15px;background:#111d;color:var(--gold);padding:10px;font-size:9px;letter-spacing:2px}
 .trust{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;padding:20px;border-block:1px solid var(--line);font-size:9px;color:var(--muted);letter-spacing:1.3px}.section{padding:65px 6%}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:23px}.section h2{font:37px Georgia,serif;margin:8px 0}.sectionhead p{color:var(--muted);font-size:11px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}.field,.sel{background:#171717;border:1px solid var(--line);color:var(--cream);padding:12px;outline:none}.field:focus,.sel:focus{border-color:var(--gold)}.search{flex:1;min-width:170px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.chip{background:none;border:1px solid var(--line);color:var(--muted);padding:9px 13px;font-size:9px;text-transform:uppercase;letter-spacing:1px}.chip.active,.chip:hover{border-color:var(--gold);color:var(--gold)}
@@ -143,11 +143,12 @@ html,body{background:#050505;color:#f4f4f4}body{overflow-x:hidden}
 @media(max-width:640px){.head{height:auto;min-height:62px;padding:0 4%;padding-bottom:42px;position:sticky}.nav{display:flex;position:absolute;left:0;right:0;top:62px;height:38px;padding:0 4%;gap:20px;align-items:center;overflow-x:auto;white-space:nowrap;background:#050505;border-bottom:1px solid #222;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{font-size:9px}.actions{gap:9px}.iconbtn{font-size:17px}.hero{grid-template-columns:1fr;padding:38px 6% 48px;gap:22px;min-height:0}.hero h1{font-size:clamp(47px,13vw,66px);letter-spacing:-3px}.heroimg{height:320px}.hero:after{font-size:29px;right:4%;bottom:10px}.section{padding:52px 5%}.products{gap:12px}.photo{height:230px}.pinfo h3{font-size:10px}.splitbanner{margin:0 5% 42px}.swaf-cinema{min-height:340px}.footer{gap:18px}}
 @media(max-width:380px){.photo{height:195px}.nav{gap:15px}.nav a{font-size:8px}.actions{gap:6px}}
 @media(prefers-reduced-motion:reduce){.product,.feature,.review,.heroimg img{transition:none!important}}
-</style></head>
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
 <body>
 <div class="top">SWAF ORIGINALS — STREET CULTURE / NEW DROP 2026</div>
 <div class="swaf-marquee swaf-marquee-top" aria-label="Swaf Store sloganları"><div class="swaf-marquee-track"><span>YOUR STYLE. YOUR RULES.</span><b>✦</b><span>NO RULES. JUST STYLE.</span><b>✦</b><span>NEW SEASON — NEW ENERGY</span><b>✦</b><span>YOUR STYLE. YOUR RULES.</span><b>✦</b><span>LESS NOISE. MORE STYLE.</span><b>✦</b><span>NEW SEASON — NEW ENERGY</span><b>✦</b></div></div>
-<header class="head"><a class="logo" href="#">SWAF.</a><nav class="nav"><a href="#products">Yeni Gelenler</a><a href="#products" onclick="setCat('Kadın')">Kadın</a><a href="#products" onclick="setCat('Erkek')">Erkek</a><a href="#products" onclick="setCat('Aksesuar')">Aksesuar</a><a href="#lookbook">Lookbook</a></nav><div class="actions"><button class="iconbtn" onclick="$('search').focus()">⌕</button><button class="iconbtn" onclick="showFav()">♡<span class="bubble" id="favCount">0</span></button><button class="iconbtn" onclick="openDrawer()">♧<span class="bubble" id="cartCount">0</span></button><button class="iconbtn" onclick="adminLogin()" title="Yönetici">⚙</button></div></header>
+<header class="head"><a class="logo" href="#">SWAF.</a><nav class="nav"><a href="#products">Yeni Gelenler</a><a href="#products" onclick="setCat('Kadın')">Kadın</a><a href="#products" onclick="setCat('Erkek')">Erkek</a><a href="#products" onclick="setCat('Aksesuar')">Aksesuar</a><a href="#lookbook">Lookbook</a></nav><div class="actions"><button class="iconbtn" onclick="$('search').focus()">⌕</button><button class="iconbtn" onclick="showFav()">♡<span class="bubble" id="favCount">0</span></button><button class="iconbtn" onclick="openDrawer()">♧<span class="bubble" id="cartCount">0</span></button><button class="iconbtn" id="swafAccountBtn" title="Hesabım">♙</button><button class="iconbtn" onclick="adminLogin()" title="Yönetici">⚙</button></div></header>
 <main>
 <section class="hero"><div><div class="eyebrow">SWAF ORIGINALS / EST. 2026</div><h1>BUILT FOR<br><i>THE STREETS.</i></h1><p>Sıradanlığın dışına çık. Günlük stiline karakter katan parçaları keşfet, kendi çizgini oluştur.</p><a class="btn" href="#products">DROP’U KEŞFET <span aria-hidden="true">↗</span></a></div><div class="heroimg"><img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1100&q=85" alt="Swaf moda koleksiyonu"><span>LESS NOISE. MORE STYLE.</span></div></section>
 <div class="trust"><span>✦ Özenle seçilmiş koleksiyon</span><span>✦ Tarzına uygun parçalar</span><span>✦ Swaf Club üyeliği</span></div>
@@ -305,7 +306,104 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeD
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{fillCompare();startDrop()});else{fillCompare();startDrop();}
 })();
 
-</script></body></html>
+</script>
+<style>
+.swaf-auth-wrap{max-width:470px;margin:10px auto}.swaf-auth-wrap h2{font-family:'Sora',sans-serif;font-size:25px}.swaf-auth-wrap p{color:var(--muted);font-size:12px;line-height:1.6}.swaf-auth-tabs{display:flex;gap:8px;margin:18px 0}.swaf-auth-tabs button{flex:1;background:transparent;border:1px solid var(--line);color:var(--cream);padding:11px;font-size:11px}.swaf-auth-tabs button.active{border-color:var(--gold);color:var(--gold)}.swaf-auth-form{display:grid;gap:10px}.swaf-auth-form input{width:100%;background:#101010;border:1px solid var(--line);color:white;padding:13px}.swaf-auth-form .btn{width:100%;margin-top:5px}.swaf-auth-status{font-size:11px;color:var(--gold);line-height:1.6;min-height:18px}.swaf-auth-user{padding:15px;border:1px solid var(--line);margin:15px 0}
+</style>
+<script>
+// SWAF STORE — Supabase müşteri hesap sistemi
+const SWAF_SUPABASE_URL = 'https://flljyvfinyxxroxkewnl.supabase.co';
+const SWAF_SUPABASE_ANON_KEY = 'sb_publishable_EF0TCW0DjZQFKCEhU99JAw_15gbL9bl';
+let swafSupabaseClient = null;
+let swafAuthMode = 'signup';
+try {
+  if (window.supabase && window.supabase.createClient) {
+    swafSupabaseClient = window.supabase.createClient(SWAF_SUPABASE_URL, SWAF_SUPABASE_ANON_KEY);
+  }
+} catch (e) { console.error('SWAF Supabase başlatılamadı:', e); }
+
+function swafOpenAuth(mode='signup') {
+  swafAuthMode = mode;
+  swafRenderAuth();
+  document.getElementById('modal').classList.add('show');
+}
+function swafRenderAuth() {
+  const host = document.getElementById('modalContent');
+  if (!host) return;
+  host.innerHTML = `<button class="modalx" onclick="closeModal()">×</button><div class="swaf-auth-wrap"><div class="eyebrow">SWAF STORE / MEMBER AREA</div><h2>Hesabın, tarzın.</h2><p>SWAF hesabınla giriş yapabilir veya yeni üyelik oluşturabilirsin.</p><div class="swaf-auth-tabs"><button class="${swafAuthMode==='signup'?'active':''}" onclick="swafAuthMode='signup';swafRenderAuth()">ÜYE OL</button><button class="${swafAuthMode==='login'?'active':''}" onclick="swafAuthMode='login';swafRenderAuth()">GİRİŞ YAP</button></div>${swafAuthMode==='signup'?`<form class="swaf-auth-form" onsubmit="swafHandleAuth(event,'signup')"><input id="swafAuthName" required maxlength="80" placeholder="Ad Soyad"><input id="swafAuthEmail" type="email" required autocomplete="email" placeholder="E-posta adresi"><input id="swafAuthPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Şifre (en az 8 karakter)"><button class="btn">HESAP OLUŞTUR</button></form>`:`<form class="swaf-auth-form" onsubmit="swafHandleAuth(event,'login')"><input id="swafAuthEmail" type="email" required autocomplete="email" placeholder="E-posta adresi"><input id="swafAuthPassword" type="password" required autocomplete="current-password" placeholder="Şifre"><button class="btn">GİRİŞ YAP</button><button type="button" class="btn ghost" onclick="swafResetPassword()">ŞİFREMİ UNUTTUM</button></form>`}<div id="swafAuthStatus" class="swaf-auth-status" aria-live="polite"></div></div>`;
+}
+async function swafHandleAuth(event, mode) {
+  event.preventDefault();
+  const status = document.getElementById('swafAuthStatus');
+  const email = document.getElementById('swafAuthEmail').value.trim();
+  const password = document.getElementById('swafAuthPassword').value;
+  status.textContent = 'İşlemin yapılıyor...';
+  if (!swafSupabaseClient) { status.textContent = 'Bağlantı kurulamadı. Sayfayı yenileyip tekrar dene.'; return; }
+  try {
+    if (mode === 'signup') {
+      const fullName = document.getElementById('swafAuthName').value.trim();
+      const { data, error } = await swafSupabaseClient.auth.signUp({
+        email, password,
+        options: { data: { full_name: fullName }, emailRedirectTo: window.location.origin + window.location.pathname }
+      });
+      if (error) throw error;
+      if (data.session) {
+        status.textContent = 'Hesabın oluşturuldu! SWAF STORE’a hoş geldin.';
+        await swafLoadCurrentUser();
+      } else {
+        status.textContent = 'Kayıt alındı. E-posta adresine gönderilen doğrulama bağlantısına tıkla; ardından giriş yapabilirsin.';
+      }
+    } else {
+      const { data, error } = await swafSupabaseClient.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      status.textContent = 'Giriş başarılı. Hoş geldin!';
+      await swafLoadCurrentUser();
+      setTimeout(()=>closeModal(),900);
+    }
+  } catch (error) {
+    status.textContent = error.message || 'İşlem tamamlanamadı. Bilgilerini kontrol et.';
+  }
+}
+async function swafResetPassword() {
+  const email = document.getElementById('swafAuthEmail')?.value.trim();
+  const status = document.getElementById('swafAuthStatus');
+  if (!email) { status.textContent = 'Önce e-posta adresini yaz.'; return; }
+  try {
+    const { error } = await swafSupabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
+    if (error) throw error;
+    status.textContent = 'Şifre sıfırlama bağlantısı e-posta adresine gönderildi.';
+  } catch (error) { status.textContent = error.message || 'Şifre sıfırlama gönderilemedi.'; }
+}
+async function swafLoadCurrentUser() {
+  if (!swafSupabaseClient) return;
+  const { data: { user } } = await swafSupabaseClient.auth.getUser();
+  const btn = document.getElementById('swafAccountBtn');
+  if (btn) { btn.textContent = user ? '●' : '♙'; btn.title = user ? (user.email || 'Hesabım') : 'Hesabım'; }
+  window.swafCurrentUser = user || null;
+}
+async function swafAccountAction() {
+  if (!swafSupabaseClient) return swafOpenAuth();
+  const { data: { user } } = await swafSupabaseClient.auth.getUser();
+  if (!user) return swafOpenAuth('login');
+  const host = document.getElementById('modalContent');
+  host.innerHTML = `<button class="modalx" onclick="closeModal()">×</button><div class="swaf-auth-wrap"><div class="eyebrow">SWAF STORE / MY ACCOUNT</div><h2>Hesabım</h2><div class="swaf-auth-user"><b>${(user.user_metadata?.full_name || 'SWAF Üyesi').replace(/[<>]/g,'')}</b><p>${user.email}</p><small class="muted">Üyelik: ${new Date(user.created_at).toLocaleDateString('tr-TR')}</small></div><button class="btn ghost" onclick="swafSignOut()">GÜVENLİ ÇIKIŞ YAP</button></div>`;
+  document.getElementById('modal').classList.add('show');
+}
+async function swafSignOut() {
+  const { error } = await swafSupabaseClient.auth.signOut();
+  if (error) { toast(error.message); return; }
+  await swafLoadCurrentUser(); closeModal(); toast('Hesabından çıkış yaptın.');
+}
+// Header account control opens login or signed-in account page.
+document.getElementById('swafAccountBtn')?.addEventListener('click', (e)=>{ e.preventDefault(); swafAccountAction(); });
+if (swafSupabaseClient) {
+  swafSupabaseClient.auth.onAuthStateChange((_event, _session) => { swafLoadCurrentUser(); });
+  window.addEventListener('DOMContentLoaded', swafLoadCurrentUser);
+  swafLoadCurrentUser();
+}
+</script>
+
+</body></html>
 <style>
 /* SWAF FIT FINDER V2 */
 .swaf-sizebox-v2{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
