@@ -309,13 +309,15 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeD
 </script>
 <style>
 .swaf-auth-wrap{max-width:470px;margin:10px auto}.swaf-auth-wrap h2{font-family:'Sora',sans-serif;font-size:25px}.swaf-auth-wrap p{color:var(--muted);font-size:12px;line-height:1.6}.swaf-auth-tabs{display:flex;gap:8px;margin:18px 0}.swaf-auth-tabs button{flex:1;background:transparent;border:1px solid var(--line);color:var(--cream);padding:11px;font-size:11px}.swaf-auth-tabs button.active{border-color:var(--gold);color:var(--gold)}.swaf-auth-form{display:grid;gap:10px}.swaf-auth-form input{width:100%;background:#101010;border:1px solid var(--line);color:white;padding:13px}.swaf-auth-form .btn{width:100%;margin-top:5px}.swaf-auth-status{font-size:11px;color:var(--gold);line-height:1.6;min-height:18px}.swaf-auth-user{padding:15px;border:1px solid var(--line);margin:15px 0}
+.swaf-otp-box{display:grid;gap:12px;margin-top:14px}.swaf-otp-box input{width:100%;background:#101010;border:1px solid var(--line);color:white;padding:15px;text-align:center;font-size:24px;letter-spacing:9px;font-weight:700}.swaf-otp-actions{display:flex;gap:9px;flex-wrap:wrap}.swaf-otp-actions button{flex:1}
 </style>
 <script>
-// SWAF STORE — Supabase müşteri hesap sistemi
+// SWAF STORE — Supabase müşteri hesap sistemi / E-posta OTP doğrulama
 const SWAF_SUPABASE_URL = 'https://flljyvfinyxxroxkewnl.supabase.co';
 const SWAF_SUPABASE_ANON_KEY = 'sb_publishable_EF0TCW0DjZQFKCEhU99JAw_15gbL9bl';
 let swafSupabaseClient = null;
 let swafAuthMode = 'signup';
+let swafPendingOtpEmail = '';
 try {
   if (window.supabase && window.supabase.createClient) {
     swafSupabaseClient = window.supabase.createClient(SWAF_SUPABASE_URL, SWAF_SUPABASE_ANON_KEY);
@@ -324,13 +326,21 @@ try {
 
 function swafOpenAuth(mode='signup') {
   swafAuthMode = mode;
+  swafPendingOtpEmail = '';
   swafRenderAuth();
   document.getElementById('modal').classList.add('show');
 }
 function swafRenderAuth() {
   const host = document.getElementById('modalContent');
   if (!host) return;
-  host.innerHTML = `<button class="modalx" onclick="closeModal()">×</button><div class="swaf-auth-wrap"><div class="eyebrow">SWAF STORE / MEMBER AREA</div><h2>Hesabın, tarzın.</h2><p>SWAF hesabınla giriş yapabilir veya yeni üyelik oluşturabilirsin.</p><div class="swaf-auth-tabs"><button class="${swafAuthMode==='signup'?'active':''}" onclick="swafAuthMode='signup';swafRenderAuth()">ÜYE OL</button><button class="${swafAuthMode==='login'?'active':''}" onclick="swafAuthMode='login';swafRenderAuth()">GİRİŞ YAP</button></div>${swafAuthMode==='signup'?`<form class="swaf-auth-form" onsubmit="swafHandleAuth(event,'signup')"><input id="swafAuthName" required maxlength="80" placeholder="Ad Soyad"><input id="swafAuthEmail" type="email" required autocomplete="email" placeholder="E-posta adresi"><input id="swafAuthPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Şifre (en az 8 karakter)"><button class="btn">HESAP OLUŞTUR</button></form>`:`<form class="swaf-auth-form" onsubmit="swafHandleAuth(event,'login')"><input id="swafAuthEmail" type="email" required autocomplete="email" placeholder="E-posta adresi"><input id="swafAuthPassword" type="password" required autocomplete="current-password" placeholder="Şifre"><button class="btn">GİRİŞ YAP</button><button type="button" class="btn ghost" onclick="swafResetPassword()">ŞİFREMİ UNUTTUM</button></form>`}<div id="swafAuthStatus" class="swaf-auth-status" aria-live="polite"></div></div>`;
+  host.innerHTML = `<button class="modalx" onclick="closeModal()">×</button><div class="swaf-auth-wrap"><div class="eyebrow">SWAF STORE / MEMBER AREA</div><h2>Hesabın, tarzın.</h2><p>SWAF hesabınla giriş yapabilir veya yeni üyelik oluşturabilirsin.</p><div class="swaf-auth-tabs"><button class="${swafAuthMode==='signup'?'active':''}" onclick="swafAuthMode='signup';swafPendingOtpEmail='';swafRenderAuth()">ÜYE OL</button><button class="${swafAuthMode==='login'?'active':''}" onclick="swafAuthMode='login';swafPendingOtpEmail='';swafRenderAuth()">GİRİŞ YAP</button></div>${swafAuthMode==='signup'?`<form class="swaf-auth-form" onsubmit="swafHandleAuth(event,'signup')"><input id="swafAuthName" required maxlength="80" placeholder="Ad Soyad"><input id="swafAuthEmail" type="email" required autocomplete="email" placeholder="E-posta adresi"><input id="swafAuthPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Şifre (en az 8 karakter)"><button class="btn">HESAP OLUŞTUR</button></form>`:`<form class="swaf-auth-form" onsubmit="swafHandleAuth(event,'login')"><input id="swafAuthEmail" type="email" required autocomplete="email" placeholder="E-posta adresi"><input id="swafAuthPassword" type="password" required autocomplete="current-password" placeholder="Şifre"><button class="btn">GİRİŞ YAP</button><button type="button" class="btn ghost" onclick="swafResetPassword()">ŞİFREMİ UNUTTUM</button></form>`}<div id="swafAuthStatus" class="swaf-auth-status" aria-live="polite"></div></div>`;
+}
+function swafShowOtp(email, message='E-posta adresine 6 haneli doğrulama kodu gönderdik.') {
+  swafPendingOtpEmail = email;
+  const host = document.getElementById('modalContent');
+  host.innerHTML = `<button class="modalx" onclick="closeModal()">×</button><div class="swaf-auth-wrap"><div class="eyebrow">SWAF STORE / EMAIL VERIFICATION</div><h2>E-postanı doğrula.</h2><p><b>${email.replace(/[<>"']/g,'')}</b> adresine gönderdiğimiz 6 haneli kodu gir.</p><form class="swaf-otp-box" onsubmit="swafVerifySignupOtp(event)"><input id="swafOtpToken" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" minlength="6" required placeholder="000000" aria-label="6 haneli doğrulama kodu"><button class="btn">KODU DOĞRULA</button></form><div class="swaf-otp-actions"><button class="btn ghost" type="button" onclick="swafResendSignupOtp()">KODU TEKRAR GÖNDER</button><button class="btn ghost" type="button" onclick="swafOpenAuth('signup')">GERİ DÖN</button></div><div id="swafAuthStatus" class="swaf-auth-status" aria-live="polite">${message}</div></div>`;
+  document.getElementById('modal').classList.add('show');
+  setTimeout(()=>document.getElementById('swafOtpToken')?.focus(),100);
 }
 async function swafHandleAuth(event, mode) {
   event.preventDefault();
@@ -348,14 +358,20 @@ async function swafHandleAuth(event, mode) {
       });
       if (error) throw error;
       if (data.session) {
-        status.textContent = 'Hesabın oluşturuldu! SWAF STORE’a hoş geldin.';
+        status.textContent = 'Hesabın oluşturuldu ve doğrulandı! SWAF STORE’a hoş geldin.';
         await swafLoadCurrentUser();
       } else {
-        status.textContent = 'Kayıt alındı. E-posta adresine gönderilen doğrulama bağlantısına tıkla; ardından giriş yapabilirsin.';
+        swafShowOtp(email);
       }
     } else {
       const { data, error } = await swafSupabaseClient.auth.signInWithPassword({ email, password });
-      if (error) throw error;
+      if (error) {
+        if (/email not confirmed/i.test(error.message || '')) {
+          swafShowOtp(email, 'E-posta adresin henüz doğrulanmamış. Yeni kod gönderebilirsin.');
+          return;
+        }
+        throw error;
+      }
       status.textContent = 'Giriş başarılı. Hoş geldin!';
       await swafLoadCurrentUser();
       setTimeout(()=>closeModal(),900);
@@ -363,6 +379,32 @@ async function swafHandleAuth(event, mode) {
   } catch (error) {
     status.textContent = error.message || 'İşlem tamamlanamadı. Bilgilerini kontrol et.';
   }
+}
+async function swafVerifySignupOtp(event) {
+  event.preventDefault();
+  const status = document.getElementById('swafAuthStatus');
+  const token = document.getElementById('swafOtpToken')?.value.trim();
+  if (!swafPendingOtpEmail || !/^\d{6}$/.test(token || '')) { status.textContent = '6 haneli kodu eksiksiz gir.'; return; }
+  status.textContent = 'Kod kontrol ediliyor...';
+  try {
+    const { data, error } = await swafSupabaseClient.auth.verifyOtp({ email: swafPendingOtpEmail, token, type: 'signup' });
+    if (error) throw error;
+    status.textContent = 'E-posta doğrulandı! SWAF STORE’a hoş geldin.';
+    await swafLoadCurrentUser();
+    setTimeout(()=>closeModal(),1100);
+  } catch (error) {
+    status.textContent = error.message || 'Kod geçersiz veya süresi dolmuş. Tekrar kontrol et.';
+  }
+}
+async function swafResendSignupOtp() {
+  const status = document.getElementById('swafAuthStatus');
+  if (!swafPendingOtpEmail) { status.textContent = 'Doğrulanacak e-posta bulunamadı.'; return; }
+  status.textContent = 'Yeni kod gönderiliyor...';
+  try {
+    const { error } = await swafSupabaseClient.auth.resend({ type: 'signup', email: swafPendingOtpEmail });
+    if (error) throw error;
+    status.textContent = 'Yeni doğrulama kodu gönderildi. Gelen kutunu kontrol et.';
+  } catch (error) { status.textContent = error.message || 'Kod gönderilemedi. Biraz bekleyip tekrar dene.'; }
 }
 async function swafResetPassword() {
   const email = document.getElementById('swafAuthEmail')?.value.trim();
